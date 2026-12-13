@@ -10,7 +10,6 @@ export default function HomePage() {
         <HeroVideoScroll
           textAnimation="fade"
           videoSrc="https://storage.googleapis.com/webild/default/templates/luxury-real-estate/hero.mp4"
-          tag="Le Cercle Premium Real Estate"
           title="Live Where the Sun Meets the Sea"
           description="Exclusive beachfront villas and luxury apartments on the Costa del Sol. Your Mediterranean dream, delivered turnkey."
           primaryButton={{

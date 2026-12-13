@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 type HeroVideoScrollProps = {
   videoSrc: string;
-  tag: string;
+  tag?: string;
   title: string;
   description: string;
   primaryButton: { text: string; href: string };
@@ -111,19 +111,21 @@ const HeroVideoScroll = ({
                 if (isVideoLoaded) setShowLoader(false);
               }}
             >
-              <div className="relative">
-                <span className="text-base md:text-lg 2xl:text-xl font-medium tracking-tight text-background/20">
-                  {tag}
-                </span>
-                <motion.span
-                  className="absolute inset-0 text-base md:text-lg 2xl:text-xl font-medium tracking-tight text-background"
-                  initial={{ clipPath: "inset(0% 100% 0% 0%)" }}
-                  animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-                  transition={{ duration: 2, ease: [0.76, 0, 0.24, 1] }}
-                >
-                  {tag}
-                </motion.span>
-              </div>
+              {tag && (
+                <div className="relative">
+                  <span className="text-base md:text-lg 2xl:text-xl font-medium tracking-tight text-background/20">
+                    {tag}
+                  </span>
+                  <motion.span
+                    className="absolute inset-0 text-base md:text-lg 2xl:text-xl font-medium tracking-tight text-background"
+                    initial={{ clipPath: "inset(0% 100% 0% 0%)" }}
+                    animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+                    transition={{ duration: 2, ease: [0.76, 0, 0.24, 1] }}
+                  >
+                    {tag}
+                  </motion.span>
+                </div>
+              )}
 
               <div className="w-48 h-0.5 bg-background/20 rounded-full overflow-hidden">
                 <motion.div
@@ -173,9 +175,11 @@ const HeroVideoScroll = ({
           transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="flex flex-col gap-3 w-full md:w-6/10 lg:w-1/2 xl:w-45/100 2xl:w-4/10">
-            <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
-              <p>{tag}</p>
-            </div>
+            {tag && (
+              <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
+                <p>{tag}</p>
+              </div>
+            )}
 
             <WordByWordReveal
               text={title}
