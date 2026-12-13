@@ -7,7 +7,7 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground">
       <header data-webild-section="Header">
         <NavbarFullscreenStatic
-          logo="Le Cercle"
+          logo="JAMES LATTA - RANCHO LA QUINTA PROPERTIES"
           navItems={[
             {
               name: "Properties",
